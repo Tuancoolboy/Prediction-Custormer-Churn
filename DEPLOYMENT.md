@@ -23,7 +23,7 @@ Commit the exported artifact with the source changes. The deployment build does 
 
 1. Push to `main` on [GitHub](https://github.com/Tuancoolboy/Prediction-Custormer-Churn).
 2. GitHub Actions runs the split, feature, UI, model and API tests in `.github/workflows/deploy-check.yml`.
-3. Render deploys the API from `main` using `render.yaml` and checks `/ready`.
+3. Render waits for the GitHub checks to pass, then deploys the API from `main` and checks `/ready`.
 4. Vercel deploys the static UI from `src/serving/web` using `vercel.json` after its GitHub integration receives the push.
 5. Verify `/ready` returns version `1`, then submit the form on Vercel and inspect its prediction.
 
