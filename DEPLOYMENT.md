@@ -29,7 +29,7 @@ Commit the exported artifact with the source changes. The deployment build does 
 
 The local stack and reported metrics are documented in [RUN_RESULTS.md](RUN_RESULTS.md). Machine-readable snapshots are in [`evidence/`](evidence/). Reproduce the full batch pipeline, MLflow registration, HTTP replay and monitoring with `sh scripts/run_stack.sh` when Docker Desktop is running.
 
-The Render service was created from the public Git URL because this Render account has GitLab, but no GitHub connection. To activate the deploy job, copy the service's **Deploy Hook** URL from Render Settings and add it as the GitHub repository Actions secret `RENDER_DEPLOY_HOOK_URL`. Do not commit or paste the hook URL into source code. Then rerun the `CI - model and API` workflow on `main` or push a new commit. Until that secret is set, the workflow warns and skips Render deployment; Vercel continues deploying automatically.
+The Render service was created from the public Git URL because this Render account has GitLab, but no GitHub connection. The service's **Deploy Hook** URL is stored as the `RENDER_DEPLOY_HOOK_URL` secret in the GitHub Environment with the same name. The `deploy_render` job selects that environment after the inference tests pass. Do not commit or paste the hook URL into source code. Vercel deploys automatically from the same GitHub branch.
 
 ## Runtime limits
 

@@ -31,6 +31,7 @@ jobs:
     if: github.event_name != 'pull_request'
     needs: inference
     runs-on: ubuntu-latest
+    environment: RENDER_DEPLOY_HOOK_URL
     env:
       RENDER_DEPLOY_HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
     steps:
