@@ -30,7 +30,10 @@
     <main class="main">
       <header class="topbar">
         <div class="breadcrumb">Workspace <span>/</span> Dự đoán churn</div>
-        <a class="docs-link" href="/docs" target="_blank" rel="noopener noreferrer">API docs <span aria-hidden="true">↗</span></a>
+        <nav class="top-links" aria-label="Điều hướng">
+          <a class="models-link" href="#model-comparison">9 mô hình</a>
+          <a class="docs-link" href="/docs" target="_blank" rel="noopener noreferrer">API docs <span aria-hidden="true">↗</span></a>
+        </nav>
       </header>
 
       <div class="content">
@@ -86,7 +89,41 @@
             <div class="result-note"><span aria-hidden="true">ⓘ</span><p>Đây là xác suất dự đoán trên dữ liệu IBM Telco. Kết quả không chứng minh hiệu quả của một chương trình giữ chân khách hàng.</p></div>
           </aside>
         </div>
-        <footer>Churn Studio <span>·</span> Local ML demo <span>·</span> Powered by FastAPI</footer>
+
+        <section class="models-section" id="model-comparison" aria-labelledby="models-title">
+          <div class="models-heading">
+            <div>
+              <span class="eyebrow">MODEL BENCHMARK</span>
+              <h2 id="models-title">So sánh 9 mô hình</h2>
+              <p>Cùng tập dữ liệu và cùng cách chia train / validation / test. Bảng xếp theo PR-AUC trên validation.</p>
+            </div>
+            <span class="models-count">9 mô hình đã thử</span>
+          </div>
+          <div class="models-card">
+            <div class="models-summary">
+              <div><span class="summary-label">Mô hình đang sử dụng</span><strong>Gradient Boosting</strong><span class="champion-badge">MLflow champion · v1</span></div>
+              <p>Được chọn trên tập validation. Kết quả test độc lập: PR-AUC <strong>0.6629</strong> · ROC-AUC <strong>0.8379</strong> · F1 <strong>0.6230</strong>.</p>
+            </div>
+            <div class="models-table-wrap">
+              <table class="models-table">
+                <thead><tr><th scope="col">#</th><th scope="col">Mô hình</th><th scope="col">CV PR-AUC</th><th scope="col">Val PR-AUC</th><th scope="col">Val F1</th></tr></thead>
+                <tbody>
+                  <tr class="champion-row"><td>01</td><th scope="row">Gradient Boosting <span class="row-badge">Đang dùng</span></th><td>0.6644</td><td>0.6501</td><td>0.6499</td></tr>
+                  <tr><td>02</td><th scope="row">XGBoost</th><td>0.6684</td><td>0.6479</td><td>0.6481</td></tr>
+                  <tr><td>03</td><th scope="row">AdaBoost</th><td>0.6561</td><td>0.6372</td><td>0.6356</td></tr>
+                  <tr><td>04</td><th scope="row">Random Forest</th><td>0.6602</td><td>0.6322</td><td>0.6339</td></tr>
+                  <tr><td>05</td><th scope="row">Logistic Regression</th><td>0.6544</td><td>0.6300</td><td>0.6269</td></tr>
+                  <tr><td>06</td><th scope="row">Decision Tree</th><td>0.5897</td><td>0.6016</td><td>0.6308</td></tr>
+                  <tr><td>07</td><th scope="row">Gaussian Naive Bayes</th><td>0.6134</td><td>0.5816</td><td>0.6034</td></tr>
+                  <tr><td>08</td><th scope="row">KNN</th><td>0.5558</td><td>0.5591</td><td>0.6111</td></tr>
+                  <tr><td>09</td><th scope="row">Dummy (baseline)</th><td>0.2653</td><td>0.2652</td><td>0.4192</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="models-footnote">CV PR-AUC: trung bình 3 folds trên train. Val: 1.056 khách hàng dùng để chọn mô hình và ngưỡng phân loại; test gồm 1.057 khách hàng và chỉ đánh giá sau khi chọn. <a href="https://github.com/Tuancoolboy/Prediction-Custormer-Churn/blob/main/evidence/evaluation.json" target="_blank" rel="noopener noreferrer">Xem báo cáo đầy đủ ↗</a></p>
+          </div>
+        </section>
+        <footer>Churn Studio <span>·</span> MLflow champion v1 <span>·</span> Powered by FastAPI</footer>
       </div>
     </main>
   </div>
