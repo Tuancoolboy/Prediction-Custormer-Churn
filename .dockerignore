@@ -1,0 +1,13 @@
+.venv
+.uv-cache
+.git
+__pycache__
+.pytest_cache
+*.db
+mlruns
+mlartifacts
+data/raw
+data/processed
+artifacts
+reports
+logs

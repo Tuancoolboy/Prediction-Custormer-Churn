@@ -1,0 +1,7 @@
+apiVersion: 1
+providers:
+  - name: Churn
+    folder: Churn
+    type: file
+    options:
+      path: /etc/grafana/provisioning/dashboards

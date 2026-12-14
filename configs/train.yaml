@@ -1,0 +1,7 @@
+seed: 42
+raw_path: data/raw/telco.csv
+processed_path: data/processed/telco
+split_path: data/processed/splits.csv
+model_name: telco-churn
+tracking_uri: sqlite:///mlflow.db
+cv_folds: 3

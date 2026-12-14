@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101e35">
+  <title>Churn Studio · Dự đoán khách hàng rời bỏ</title>
+  <link rel="stylesheet" href="/assets/style.css">
+  <script src="/assets/app.js" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="/" aria-label="Churn Studio, trang chủ">
+        <span class="brand-mark" aria-hidden="true">✳</span>
+        <span>churn<span class="brand-light">studio</span><small>ML OPERATIONS / DEMO</small></span>
+      </a>
+      <div class="side-intro">
+        <span class="eyebrow light">CUSTOMER INTELLIGENCE</span>
+        <h1>Hiểu rủi ro rời bỏ, sớm hơn.</h1>
+        <p>Nhập thông tin khách hàng để xem xác suất churn từ mô hình đã huấn luyện.</p>
+      </div>
+      <div class="side-decoration" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="side-foot">
+        <span class="live-dot" aria-hidden="true"></span>
+        <span id="model-status">Đang kiểm tra mô hình…</span>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="breadcrumb">Workspace <span>/</span> Dự đoán churn</div>
+        <a class="docs-link" href="/docs" target="_blank" rel="noopener noreferrer">API docs <span aria-hidden="true">↗</span></a>
+      </header>
+
+      <div class="content">
+        <div class="page-heading">
+          <div>
+            <span class="eyebrow">MÔ HÌNH PHÂN LOẠI</span>
+            <h2>Dự đoán khách hàng rời bỏ</h2>
+            <p>Hoàn tất thông tin bên dưới để nhận kết quả ngay trên trang này.</p>
+          </div>
+          <div class="dataset-pill"><span class="pill-dot"></span> IBM Telco dataset</div>
+        </div>
+
+        <div class="workspace">
+          <form id="customer-form" class="form-panel">
+            <section class="form-section">
+              <div class="section-heading"><span class="section-number">01</span><div><h3>Hồ sơ khách hàng</h3><p>Thông tin cơ bản và thời gian sử dụng.</p></div></div>
+              <div class="fields three">
+                <label class="field">Thời gian sử dụng <span>tháng</span><input name="tenure" type="number" min="0" max="120" step="1" value="12" required></label>
+                <label class="field">Phí hằng tháng <span>đơn vị dữ liệu</span><input name="MonthlyCharges" type="number" min="0" max="1000" step="0.01" value="70" required></label>
+                <label class="field">Tổng chi phí <span>đơn vị dữ liệu</span><input name="TotalCharges" type="number" min="0" max="100000" step="0.01" value="840" placeholder="Có thể để trống"></label>
+              </div>
+              <div class="fields three" id="profile-fields"></div>
+            </section>
+
+            <section class="form-section">
+              <div class="section-heading"><span class="section-number">02</span><div><h3>Dịch vụ đang dùng</h3><p>Kết nối và các dịch vụ bổ sung.</p></div></div>
+              <div class="fields three" id="service-fields"></div>
+            </section>
+
+            <section class="form-section last">
+              <div class="section-heading"><span class="section-number">03</span><div><h3>Hợp đồng & thanh toán</h3><p>Loại hợp đồng và hình thức thanh toán.</p></div></div>
+              <div class="fields two" id="billing-fields"></div>
+            </section>
+
+            <div class="form-actions">
+              <p>Dữ liệu dùng cho bản demo dự đoán churn của khách hàng viễn thông.</p>
+              <button type="submit" id="submit-button">Phân tích rủi ro <span aria-hidden="true">→</span></button>
+            </div>
+          </form>
+
+          <aside class="result-panel" aria-live="polite">
+            <div class="result-top"><span class="eyebrow">KẾT QUẢ PHÂN TÍCH</span><span class="result-icon" aria-hidden="true">↗</span></div>
+            <div class="result-empty" id="result-empty"><div class="empty-art" aria-hidden="true"><span></span><span></span><span></span></div><h3>Sẵn sàng phân tích</h3><p>Điền thông tin và chọn “Phân tích rủi ro” để xem dự đoán.</p></div>
+            <div class="result-data" id="result-data" hidden>
+              <div class="score-label">XÁC SUẤT RỜI BỎ</div>
+              <div class="score" id="score">—</div>
+              <div class="meter"><span id="meter-fill"></span></div>
+              <div class="risk-badge" id="risk-badge">—</div>
+              <p class="result-copy" id="result-copy"></p>
+              <div class="result-meta"><div><span>Ngưỡng phân loại</span><strong id="threshold">—</strong></div><div><span>Phiên bản mô hình</span><strong id="version">—</strong></div></div>
+            </div>
+            <p class="result-error" id="result-error" role="alert" hidden></p>
+            <div class="result-note"><span aria-hidden="true">ⓘ</span><p>Đây là xác suất dự đoán trên dữ liệu IBM Telco. Kết quả không chứng minh hiệu quả của một chương trình giữ chân khách hàng.</p></div>
+          </aside>
+        </div>
+        <footer>Churn Studio <span>·</span> Local ML demo <span>·</span> Powered by FastAPI</footer>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

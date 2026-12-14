@@ -1,0 +1,36 @@
+services:
+  batch:
+    build: .
+    profiles: [batch]
+    working_dir: /workspace
+    volumes: [.:/workspace]
+    environment:
+      MLFLOW_TRACKING_URI: sqlite:////workspace/artifacts/docker/mlflow.db
+    command: sh -c 'mkdir -p artifacts/docker && python -m src.data.spark_processing && python -m src.data.split && python -m src.models.train && python -m src.models.register'
+  mlflow:
+    build: .
+    working_dir: /workspace
+    volumes: [.:/workspace]
+    command: sh -c 'mkdir -p artifacts/docker && mlflow server --backend-store-uri sqlite:////workspace/artifacts/docker/mlflow.db --default-artifact-root /workspace/mlruns --host 0.0.0.0 --port 5000'
+    ports: ['127.0.0.1:5000:5000']
+  api:
+    build: .
+    working_dir: /workspace
+    volumes: [.:/workspace]
+    environment:
+      MLFLOW_TRACKING_URI: sqlite:////workspace/artifacts/docker/mlflow.db
+      MODEL_NAME: telco-churn
+      MODEL_ALIAS: champion
+      PREDICTION_LOG: logs/predictions.jsonl
+    command: uvicorn src.serving.main:app --host 0.0.0.0 --port 8000
+    ports: ['127.0.0.1:8000:8000']
+  prometheus:
+    image: prom/prometheus:v2.55.1
+    volumes: [./infra/prometheus.yml:/etc/prometheus/prometheus.yml:ro]
+    ports: ['127.0.0.1:9090:9090']
+    depends_on: [api]
+  grafana:
+    image: grafana/grafana:11.4.0
+    volumes: [./infra/grafana/provisioning:/etc/grafana/provisioning:ro]
+    ports: ['127.0.0.1:3000:3000']
+    depends_on: [prometheus]

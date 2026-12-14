@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: prediction-custormer-churn
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements-deploy.txt
+    startCommand: python -m uvicorn src.serving.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /ready
+    autoDeployTrigger: checksPass
+    envVars:
+      - key: MODEL_SOURCE
+        value: local
+      - key: LOCAL_MODEL_PATH
+        value: deployment/champion.joblib
+      - key: PYTHON_VERSION
+        value: 3.11.11
