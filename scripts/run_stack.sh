@@ -6,6 +6,8 @@ docker info >/dev/null
 test -s data/raw/telco.csv
 docker compose build batch mlflow api
 docker compose --profile batch run --rm batch
+docker compose --profile batch run --rm batch python -m scripts.export_champion
+docker compose --profile batch run --rm batch sh -c 'MODEL_SOURCE=local LOCAL_MODEL_PATH=deployment/champion.joblib python -m pytest tests/test_deployment.py -q'
 docker compose up -d mlflow api prometheus grafana
 # Recreate API so it loads the newly promoted version at startup.
 docker compose restart api

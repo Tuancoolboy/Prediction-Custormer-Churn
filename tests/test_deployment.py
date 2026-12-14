@@ -23,6 +23,7 @@ def test_deployed_ui_and_inference(monkeypatch, tmp_path):
     }
     with TestClient(app) as client:
         assert client.get("/ready").status_code == 200
+        assert client.get("/ready").json()["model_version"] == "1"
         page = client.get("/")
         assert page.status_code == 200
         assert 'id="customer-form"' in page.text

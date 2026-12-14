@@ -2,6 +2,8 @@
 
 Đã đối chiếu báo cáo và log chạy Docker: `run-stack-retry.log`.
 
+Các snapshot có thể kiểm tra trong repo: [`evidence/evaluation.json`](evidence/evaluation.json) và [`evidence/stack_verification.json`](evidence/stack_verification.json).
+
 ## Pipeline đã chạy
 
 CSV thật → PySpark → split 4930/1056/1057 → CV/training → evaluation → MLflow Registry → FastAPI HTTP → monitoring.

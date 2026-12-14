@@ -1,0 +1,13 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "outputDirectory": "src/serving/web",
+  "rewrites": [
+    { "source": "/assets/:path*", "destination": "/:path*" },
+    { "source": "/ready", "destination": "https://prediction-custormer-churn.onrender.com/ready" },
+    { "source": "/predict", "destination": "https://prediction-custormer-churn.onrender.com/predict" },
+    { "source": "/predict/batch", "destination": "https://prediction-custormer-churn.onrender.com/predict/batch" },
+    { "source": "/docs", "destination": "https://prediction-custormer-churn.onrender.com/docs" },
+    { "source": "/openapi.json", "destination": "https://prediction-custormer-churn.onrender.com/openapi.json" }
+  ]
+}

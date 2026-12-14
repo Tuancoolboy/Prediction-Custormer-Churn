@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "checks": {
+    "api": "healthy",
+    "streamlit": "healthy",
+    "mlflow": "healthy",
+    "grafana": "healthy",
+    "prometheus": "healthy"
+  },
+  "mode": "real HTTP, registered model, Kaggle held-out replay",
+  "replay_rows": 300,
+  "model_version": "1",
+  "api_registry_parity": true,
+  "invalid_requests_rejected": true,
+  "prometheus_scrape": true
+}

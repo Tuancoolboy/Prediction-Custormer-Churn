@@ -1,14 +1,30 @@
-# Render demo deployment
+# Deployment and CI/CD
 
-This deployment serves the FastAPI UI and a frozen, already trained churn model. Spark, training and the local MLflow Registry remain offline pipeline components; they do not run on Render.
+This repository has two public components: a static web UI on Vercel and a FastAPI inference service on Render. Vercel forwards `/ready`, `/predict`, and API documentation requests to Render through the rewrites in `vercel.json`. The same UI also works directly on Render or locally.
 
-## GitHub and Render
+## Model provenance
 
-1. Push this project to `Tuancoolboy/Prediction-Custormer-Churn`.
-2. In Render, create a **Blueprint** from that GitHub repository and select the `main` branch. Render reads `render.yaml` to create one free Python web service.
-3. Render installs `requirements-deploy.txt`, starts FastAPI on `$PORT`, and checks `/ready`. The UI is at the service root URL; API documentation is at `/docs`.
-4. The `Deploy checks` GitHub Action tests the bundled artifact and API. `autoDeployTrigger: checksPass` makes Render deploy changes to `main` only after GitHub checks pass.
+`deployment/champion.joblib` is exported from the local MLflow Registry alias `telco-churn@champion`, version **1**, run `213b22137f344a3dbb1098a9fbe2fe0c`. It contains the full preprocessing and Gradient Boosting pipeline plus the registered threshold `0.33`. The API reports model version `1` at `/ready` and in each prediction.
 
-The service uses `deployment/champion.joblib`, copied from the verified local artifact. A new MLflow `champion` version is **not** automatically exported to this file. To publish a new model, export and test a new artifact, then commit it. The model version returned by the API is `local-unregistered` to make this distinction explicit.
+After a new offline training run and registration, export the current champion with:
 
-Render's free service can sleep when idle. Its filesystem is ephemeral, so `logs/predictions.jsonl` is for a live demo, not durable monitoring. For persistent logs or MLflow in production, use external storage and a separately hosted tracking service.
+```bash
+python -m scripts.export_champion
+MODEL_SOURCE=local LOCAL_MODEL_PATH=deployment/champion.joblib python -m pytest tests/test_deployment.py -q
+```
+
+Commit the exported artifact with the source changes. The deployment build does not retrain. Training and MLflow use local Docker; `render.yaml` installs only serving dependencies.
+
+## Delivery path
+
+1. Push to `main` on [GitHub](https://github.com/Tuancoolboy/Prediction-Custormer-Churn).
+2. GitHub Actions runs the split, feature, UI, model and API tests in `.github/workflows/deploy-check.yml`.
+3. Render deploys the API from `main` using `render.yaml` and checks `/ready`.
+4. Vercel deploys the static UI from `src/serving/web` using `vercel.json` after its GitHub integration receives the push.
+5. Verify `/ready` returns version `1`, then submit the form on Vercel and inspect its prediction.
+
+The local stack and reported metrics are documented in [RUN_RESULTS.md](RUN_RESULTS.md). Machine-readable snapshots are in [`evidence/`](evidence/). Reproduce the full batch pipeline, MLflow registration, HTTP replay and monitoring with `sh scripts/run_stack.sh` when Docker Desktop is running.
+
+## Runtime limits
+
+Render's free service can sleep when idle. Prediction logs on its ephemeral filesystem are only for a live demo; durable monitoring requires external storage. Retraining, model export, and promotion are offline steps that must be run and reviewed before committing a new artifact.

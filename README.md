@@ -1,6 +1,21 @@
-# Customer Churn Prediction — Local ML Engineering
+# Customer Churn Prediction — End-to-End MLOps
 
-For the public FastAPI demo on Render, see [DEPLOYMENT.md](DEPLOYMENT.md). The Render service runs the bundled model and web UI; Spark training and the local MLflow Registry remain offline.
+Portfolio project using the IBM Telco churn dataset: data validation with Spark, reproducible stratified split, nine-model benchmark, MLflow tracking and Registry promotion, FastAPI inference, a public web UI, Prometheus/Grafana monitoring, drift reports, and GitHub Actions CI. The deployed model is an export of MLflow `telco-churn@champion` version 1. See [DEPLOYMENT.md](DEPLOYMENT.md) for the GitHub → Render/Vercel delivery path.
+
+```mermaid
+flowchart LR
+    A[IBM Telco CSV] --> B[Spark validation]
+    B --> C[Train / validation / test]
+    C --> D[Benchmark + MLflow]
+    D --> E[Champion export]
+    E --> F[GitHub Actions]
+    F --> G[Render FastAPI]
+    F --> H[Vercel UI]
+    H --> G
+    G --> I[Metrics + prediction logs]
+```
+
+The held-out test has **PR-AUC 0.6629**, **ROC-AUC 0.8379**, and **F1 0.6230**. See [RUN_RESULTS.md](RUN_RESULTS.md) and the machine-readable [`evidence/evaluation.json`](evidence/evaluation.json) for the full results and verification limits.
 
 **Đã chạy thành công flow Docker local ngày 11/12/2026.** Xem [kết quả benchmark và xác minh service](RUN_RESULTS.md). Lệnh chạy đầy đủ: `sh scripts/run_stack.sh`.
 
@@ -27,6 +42,7 @@ python -m src.data.split
 python -m src.models.train --config configs/train.yaml
 python -m src.models.evaluate --config configs/train.yaml
 python -m src.models.register --config configs/train.yaml
+python -m scripts.export_champion --db mlflow.db
 ```
 
 Spark validates the 7,043-row snapshot and writes data quality stats and Parquet. The split is stratified 70/15/15 with seed 42 and persisted by ID. Training compares Dummy, Logistic Regression, Decision Tree, Random Forest, XGBoost, Gaussian Naive Bayes, KNN, AdaBoost and Gradient Boosting under the same three-fold train CV protocol. The selection and F1 threshold use validation only. The held-out test is evaluated once. MLflow uses local SQLite and stores the complete sklearn preprocessing/model pipeline. `champion` points to the selected registered version.

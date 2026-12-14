@@ -18,7 +18,7 @@ class Predictor:
             bundle = joblib.load(os.getenv("LOCAL_MODEL_PATH", "artifacts/local_champion.joblib"))
             self.model = bundle["pipeline"]
             self.threshold = float(bundle["threshold"])
-            self.version = "local-unregistered"
+            self.version = str(bundle.get("version", "local-unregistered"))
             return
         import mlflow
         from mlflow.tracking import MlflowClient
