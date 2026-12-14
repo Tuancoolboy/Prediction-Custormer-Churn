@@ -2,6 +2,10 @@
 
 This repository has two public components: a static web UI on Vercel and a FastAPI inference service on Render. Vercel forwards `/ready`, `/predict`, and API documentation requests to Render through the rewrites in `vercel.json`. The same UI also works directly on Render or locally.
 
+- Vercel: https://prediction-customer-churn-mlops.vercel.app/
+- Render: https://prediction-custormer-churn.onrender.com/ready
+- Verified HTTP responses: [`evidence/live_verification.json`](evidence/live_verification.json)
+
 ## Model provenance
 
 `deployment/champion.joblib` is exported from the local MLflow Registry alias `telco-churn@champion`, version **1**, run `213b22137f344a3dbb1098a9fbe2fe0c`. It contains the full preprocessing and Gradient Boosting pipeline plus the registered threshold `0.33`. The API reports model version `1` at `/ready` and in each prediction.

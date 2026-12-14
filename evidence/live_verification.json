@@ -1,0 +1,24 @@
+{
+  "verified_date_utc": "2026-12-14",
+  "source_commit": "d94120264bf5b432be6c2867179d4622584ab8a1",
+  "github_actions_run": "https://github.com/Tuancoolboy/Prediction-Custormer-Churn/actions/runs/49228328656",
+  "github_actions_conclusion": "success",
+  "render_deploy_id": "dep-dcfosq3l550s739tgso0",
+  "render_deploy_status": "live",
+  "vercel_deployment_id": "dpl_4FEqiKWYLgczapZPEKeUFa6Nz72L",
+  "vercel_deployment_status": "Ready",
+  "render_ready": {"http_status": 200, "model_version": "1"},
+  "vercel_ready_proxy": {"http_status": 200, "model_version": "1"},
+  "render_and_vercel_prediction": {
+    "http_status": 200,
+    "churn_probability": 0.34945149697546074,
+    "prediction": 1,
+    "threshold": 0.33,
+    "model_version": "1",
+    "responses_equal": true
+  },
+  "vercel_invalid_input_http_status": 422,
+  "vercel_assets_http_status": 200,
+  "vercel_openapi_http_status": 200,
+  "render_metrics_http_status": 200
+}

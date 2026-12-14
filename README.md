@@ -2,6 +2,10 @@
 
 Portfolio project using the IBM Telco churn dataset: data validation with Spark, reproducible stratified split, nine-model benchmark, MLflow tracking and Registry promotion, FastAPI inference, a public web UI, Prometheus/Grafana monitoring, drift reports, and GitHub Actions CI. The deployed model is an export of MLflow `telco-churn@champion` version 1. See [DEPLOYMENT.md](DEPLOYMENT.md) for the GitHub → Render/Vercel delivery path.
 
+- [Live demo on Vercel](https://prediction-customer-churn-mlops.vercel.app/)
+- [FastAPI on Render](https://prediction-custormer-churn.onrender.com/docs)
+- [Passing GitHub Actions run](https://github.com/Tuancoolboy/Prediction-Custormer-Churn/actions/runs/49228328656)
+
 ```mermaid
 flowchart LR
     A[IBM Telco CSV] --> B[Spark validation]
