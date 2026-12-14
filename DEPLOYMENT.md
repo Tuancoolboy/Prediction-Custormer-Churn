@@ -23,11 +23,13 @@ Commit the exported artifact with the source changes. The deployment build does 
 
 1. Push to `main` on [GitHub](https://github.com/Tuancoolboy/Prediction-Custormer-Churn).
 2. GitHub Actions runs the split, feature, UI, model and API tests in `.github/workflows/deploy-check.yml`.
-3. Render checks `/ready` after deploying the API. The service currently uses the public Git URL and needs a manual deploy after a push. Once the repository is connected through Render's Git provider integration, the configured `checksPass` trigger will wait for successful GitHub checks before deploying automatically.
+3. After tests pass on `main`, GitHub Actions calls a Render Deploy Hook for the tested commit. Render checks `/ready` before making it live.
 4. Vercel deploys the static UI from `src/serving/web` using `vercel.json` after its GitHub integration receives the push.
 5. Verify `/ready` returns version `1`, then submit the form on Vercel and inspect its prediction.
 
 The local stack and reported metrics are documented in [RUN_RESULTS.md](RUN_RESULTS.md). Machine-readable snapshots are in [`evidence/`](evidence/). Reproduce the full batch pipeline, MLflow registration, HTTP replay and monitoring with `sh scripts/run_stack.sh` when Docker Desktop is running.
+
+The Render service was created from the public Git URL because this Render account has GitLab, but no GitHub connection. To activate the deploy job, copy the service's **Deploy Hook** URL from Render Settings and add it as the GitHub repository Actions secret `RENDER_DEPLOY_HOOK_URL`. Do not commit or paste the hook URL into source code. Then rerun the `CI - model and API` workflow on `main` or push a new commit. Until that secret is set, the workflow warns and skips Render deployment; Vercel continues deploying automatically.
 
 ## Runtime limits
 

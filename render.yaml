@@ -6,7 +6,7 @@ services:
     buildCommand: pip install -r requirements-deploy.txt
     startCommand: python -m uvicorn src.serving.main:app --host 0.0.0.0 --port $PORT
     healthCheckPath: /ready
-    autoDeployTrigger: checksPass
+    autoDeployTrigger: off
     envVars:
       - key: MODEL_SOURCE
         value: local

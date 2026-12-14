@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
 
 jobs:
   inference:
@@ -25,3 +26,17 @@ jobs:
           LOCAL_MODEL_PATH: deployment/champion.joblib
           PREDICTION_LOG: /tmp/churn-ci-predictions.jsonl
         run: python -m pytest tests/test_core.py tests/test_ui.py tests/test_deployment.py -q
+
+  deploy_render:
+    if: github.event_name != 'pull_request'
+    needs: inference
+    runs-on: ubuntu-latest
+    env:
+      RENDER_DEPLOY_HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+    steps:
+      - name: Explain missing Render hook
+        if: env.RENDER_DEPLOY_HOOK_URL == ''
+        run: echo '::warning::Add the RENDER_DEPLOY_HOOK_URL repository secret to enable Render deployment after CI.'
+      - name: Deploy tested commit to Render
+        if: env.RENDER_DEPLOY_HOOK_URL != ''
+        run: curl --fail --silent --show-error --request POST --url "${RENDER_DEPLOY_HOOK_URL}&ref=${GITHUB_SHA}"
