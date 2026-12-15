@@ -23,7 +23,7 @@ The held-out test has **PR-AUC 0.6629**, **ROC-AUC 0.8379**, and **F1 0.6230**. 
 
 **Đã chạy thành công flow Docker local ngày 11/12/2026.** Xem [kết quả benchmark và xác minh service](RUN_RESULTS.md). Lệnh chạy đầy đủ: `sh scripts/run_stack.sh`.
 
-This implementation follows [document.md](document.md) and uses the [IBM Telco Customer Churn dataset on Kaggle](https://www.kaggle.com/datasets/blastchar/telco-customer-churn). It runs on CPU. The original repository instructions are in [README_legacy.md](README_legacy.md).
+This implementation uses the [IBM Telco Customer Churn dataset on Kaggle](https://www.kaggle.com/datasets/blastchar/telco-customer-churn). It runs on CPU. The original repository instructions are in [README_legacy.md](README_legacy.md).
 
 ## Setup
 
@@ -95,7 +95,7 @@ The snapshot does not contain transaction history or future outcomes. The `avg_c
 
 If Codex's terminal reports `Could not resolve host: pypi.org` while your browser can open PyPI, or `Operation not permitted` when connecting to Docker Desktop, those are execution sandbox restrictions. Run `sh scripts/run_full_local.sh` in your normal Terminal to install and execute the full local pipeline. It uses the real Kaggle CSV already at `data/raw/telco.csv`, registers the selected model, replays held-out rows through the API, creates Evidently reports and SHAP plots, and runs tests. Afterward, `docker compose up -d mlflow api prometheus grafana` starts the service demo.
 
-The independent `python -m src.models.local_benchmark` path uses installed sklearn/XGBoost packages and the same fixed splits to produce real-data metrics in `reports/local_benchmark.json` when Spark or MLflow is unavailable. Its artifact is marked `local-unregistered`; it does not substitute for MLflow Registry. To serve that artifact locally, set `MODEL_SOURCE=local` before starting the API. `python -m scripts.replay_test` and `python -m src.monitoring.local_drift` generate a clearly labeled offline statistical drift check from real held-out rows. The full pipeline uses Spark, MLflow and Evidently as specified in `document.md`.
+The independent `python -m src.models.local_benchmark` path uses installed sklearn/XGBoost packages and the same fixed splits to produce real-data metrics in `reports/local_benchmark.json` when Spark or MLflow is unavailable. Its artifact is marked `local-unregistered`; it does not substitute for MLflow Registry. To serve that artifact locally, set `MODEL_SOURCE=local` before starting the API. `python -m scripts.replay_test` and `python -m src.monitoring.local_drift` generate a clearly labeled offline statistical drift check from real held-out rows. The full pipeline uses Spark, MLflow and Evidently; see [RUN_RESULTS.md](RUN_RESULTS.md) for verified results.
 
 ## Full Docker flow and evidence
 
